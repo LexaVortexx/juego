@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso Orlando &amp; Flavia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--s:#161920;--c:#1c2028;--b:#2a2f3d;--a:#e8a045;--r:#c05454;--ok:#4caf82;--t:#e8e4dc;--m:#7a8099}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(232,160,69,.07),transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(192,84,84,.06),transparent 55%);pointer-events:none}
+#app{width:100%;max-width:720px;position:relative}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5vw,3rem);font-weight:900;text-align:center;margin:8px 0}
+h1 span{color:var(--a)}
+.badge{display:block;text-align:center;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--a);border:1px solid rgba(232,160,69,.35);border-radius:999px;padding:4px 14px;width:fit-content;margin:0 auto 16px}
+.sub{text-align:center;font-size:.95rem;color:var(--m);max-width:480px;margin:12px auto 36px;line-height:1.6}
+.scenario{background:var(--c);border:1px solid var(--b);border-left:4px solid var(--r);border-radius:14px;padding:22px 26px;margin-bottom:32px;font-size:.93rem;line-height:1.7;color:#c8c4be}
+.scenario strong{color:var(--t)}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.prog-bar{flex:1;height:5px;background:var(--b);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--a),#f0c060);border-radius:99px;transition:width .5s}
+.prog-lbl{font-size:.8rem;color:var(--m);white-space:nowrap}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:32px;animation:up .45s ease both}
+.qnum{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--a);font-weight:500;margin-bottom:10px}
+.qtxt{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;line-height:1.45;margin-bottom:26px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{background:var(--s);border:1.5px solid var(--b);border-radius:10px;padding:14px 18px;text-align:left;cursor:pointer;color:var(--t);font-family:'DM Sans',sans-serif;font-size:.93rem;line-height:1.5;transition:border-color .18s,background .18s,transform .12s;display:flex;gap:12px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--a);background:#21252f;transform:translateX(3px)}
+.opt .l{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--b);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;color:var(--m);transition:background .18s,color .18s;margin-top:1px}
+.opt:hover:not(:disabled) .l{background:var(--a);color:#111}
+.opt.ok{border-color:var(--ok);background:rgba(76,175,130,.1)}
+.opt.ok .l{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--r);background:rgba(192,84,84,.1)}
+.opt.no .l{background:var(--r);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:22px;padding:16px 20px;border-radius:10px;font-size:.9rem;line-height:1.6;display:none;animation:up .35s ease}
+.fb.show{display:block}
+.fb.ok{background:rgba(76,175,130,.12);border:1px solid rgba(76,175,130,.3);color:#8de8b8}
+.fb.no{background:rgba(192,84,84,.12);border:1px solid rgba(192,84,84,.3);color:#e89090}
+.fb strong{display:block;margin-bottom:4px}
+.btn{margin-top:22px;width:100%;padding:14px;background:var(--a);color:#111;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;border:none;border-radius:10px;cursor:pointer;transition:background .18s,transform .1s;display:none}
+.btn.show{display:block}
+.btn:hover{background:#f0b050;transform:translateY(-1px)}
+#res{display:none;text-align:center;animation:up .5s ease both}
+#res.show{display:block}
+#res .ico{font-size:3.5rem;margin-bottom:18px}
+#res h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:14px}
+.sbadge{display:inline-block;font-size:1.3rem;font-weight:600;color:var(--a);background:rgba(232,160,69,.1);border:1px solid rgba(232,160,69,.3);border-radius:999px;padding:8px 28px;margin-bottom:22px}
+.sol{text-align:left;background:var(--c);border:1px solid var(--b);border-radius:14px;padding:28px;margin-top:28px;font-size:.93rem;line-height:1.75;color:#c8c4be}
+.sol h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--t);margin-bottom:16px}
+.sol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.sol li::before{content:'→';color:var(--a);margin-right:10px;font-weight:700}
+.btn2{margin-top:24px;padding:14px 34px;background:transparent;color:var(--a);border:1.5px solid var(--a);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .18s,color .18s}
+.btn2:hover{background:var(--a);color:#111}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="badge">Ética Laboral · Caso Práctico</div>
+  <h1>Orlando <span>&amp;</span> Flavia</h1>
+  <p class="sub">Recorre este cuestionario para identificar el problema, sus implicancias y la solución más adecuada.</p>
+  <div class="scenario"><strong>Situación:</strong> Orlando perdió una pierna como consecuencia de un accidente de trabajo. Flavia, su compañera, lo llamó <em>"lisiado"</em> durante una discusión sobre cómo realizar una tarea asignada en el equipo.</div>
+
+  <div id="quiz">
+    <div class="prog"><div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div><span class="prog-lbl" id="pl">0 / 7</span></div>
+    <div class="card" id="card">
+      <div class="qnum" id="qn"></div>
+      <div class="qtxt" id="qt"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="btn" id="bn">Siguiente pregunta →</button>
+    </div>
+  </div>
+
+  <div id="res">
+    <div class="ico" id="ri">🏆</div>
+    <h2 id="rt"></h2>
+    <div class="sbadge" id="rs"></div>
+    <p id="rm" style="color:var(--m);font-size:.93rem;line-height:1.6"></p>
+    <div class="sol">
+      <h3>✅ Solución integral del caso</h3>
+      <ul>
+        <li>Reconocer que el término "lisiado" es lenguaje discriminatorio y ofensivo hacia las personas con discapacidad.</li>
+        <li>Flavia debe disculparse formal y sinceramente con Orlando, tanto en privado como, si él lo desea, ante el equipo.</li>
+        <li>Recursos Humanos debe intervenir: registrar el hecho, abrir mediación y determinar sanciones según el reglamento interno.</li>
+        <li>Realizar una jornada de sensibilización sobre discapacidad, inclusión y lenguaje respetuoso para todo el equipo.</li>
+        <li>Revisar si la distribución de tareas considera razonablemente las condiciones de Orlando (ajustes de puesto).</li>
+        <li>Garantizar que Orlando no sufra represalias y brindarle acompañamiento si lo necesita (psicológico o sindical).</li>
+        <li>Reforzar la política de no discriminación y los canales de denuncia disponibles para todos los colaboradores.</li>
+      </ul>
+    </div>
+    <button class="btn2" onclick="restart()">↺ Volver a empezar</button>
+  </div>
+</div>
+<script>
+var Q=[
+  {t:"¿Cómo se denomina la conducta de Flavia al llamar 'lisiado' a Orlando?",o:["Una broma sin importancia entre compañeros.","Acoso y discriminación por razón de discapacidad.","Una crítica laboral sobre el desempeño de Orlando.","Un malentendido cultural sin consecuencias."],c:1,ok:"Correcto. Usar un término despectivo hacia alguien por su condición física constituye discriminación por discapacidad, expresamente prohibida en la mayoría de legislaciones laborales.",no:"No es correcto. Independientemente del contexto, un apelativo peyorativo referido a una condición de discapacidad es discriminación laboral."},
+  {t:"¿Qué derechos de Orlando fueron vulnerados?",o:["Su derecho a recibir un aumento salarial.","Su derecho a la dignidad, al trato igualitario y a un ambiente libre de discriminación.","Su derecho a elegir sus herramientas de trabajo.","Su derecho a ausentarse sin justificación."],c:1,ok:"Exacto. La dignidad personal, la igualdad de trato y el derecho a un entorno laboral sano son derechos fundamentales reconocidos por la OIT y la ONU.",no:"Incompleto. El núcleo de la violación está en la dignidad, la igualdad y la protección frente a la discriminación, pilares del derecho laboral."},
+  {t:"La discapacidad de Orlando vino de un accidente laboral. ¿Eso agrava la situación?",o:["No, el origen de la discapacidad no es relevante.","Sí, porque ya sufrió un perjuicio grave en el trabajo; la discriminación suma una segunda vulneración.","Solo si la empresa no cubrió la indemnización.","No tiene ninguna implicación legal adicional."],c:1,ok:"Muy bien. El origen laboral añade un contexto de vulnerabilidad mayor que muchas legislaciones consideran agravante.",no:"El origen laboral es relevante: Orlando ya cargó con un daño causado en el trabajo, y sufrir discriminación en ese mismo entorno intensifica el impacto."},
+  {t:"¿Cuál es la primera acción que debería tomar Orlando?",o:["Ignorarlo para no generar conflictos.","Responder con otro insulto para equilibrar.","Documentar el incidente y reportarlo a Recursos Humanos.","Abandonar la empresa sin dar explicaciones."],c:2,ok:"Correcto. Documentar (fecha, hora, testigos, palabras exactas) y reportar formalmente activa los mecanismos de protección internos y externos.",no:"Documentar y reportar formalmente protege a Orlando y deja constancia oficial del hecho, habilitando una respuesta institucional."},
+  {t:"¿Qué responsabilidad tiene la empresa?",o:["Ninguna; es un conflicto personal entre empleados.","Investigar, mediar, sancionar si corresponde y prevenir situaciones similares.","Solo intervenir si Orlando presenta pruebas escritas.","Esperar a que las partes lleguen a un acuerdo."],c:1,ok:"Perfecto. La empresa tiene obligación legal y ética de garantizar un entorno sin discriminación: investigar, aplicar el reglamento y tomar medidas preventivas.",no:"La empresa no puede mantenerse al margen. La obligación de un ambiente digno y libre de discriminación recae sobre el empleador."},
+  {t:"¿Qué tipo de lenguaje debe evitarse con personas con discapacidad?",o:["Términos técnicos médicos en cualquier contexto.","Apodos o apelativos que definen a la persona por su condición (ej. 'el cojo', 'la ciega').","Usar el nombre completo en lugar del apodo habitual.","Cualquier mención a condiciones de salud, aunque sea en informe médico."],c:1,ok:"Correcto. El lenguaje inclusivo nombra a las personas por su nombre, no por su condición. Se dice 'persona con discapacidad', no 'el/la discapacitado/a'.",no:"La clave es no reducir a alguien a su condición. Apelativos como 'lisiado' o 'el cojo' son peyorativos y fuera de lugar en cualquier entorno profesional."},
+  {t:"¿Cuál sería la resolución más integral del caso?",o:["Que Flavia pida disculpas en privado y no vuelva a suceder.","Despedir a Flavia de inmediato sin ningún proceso.","Disculpa formal, intervención de RRHH, ajustes laborales, capacitación del equipo y seguimiento.","Trasladar a Orlando a otro departamento para evitar el contacto."],c:2,ok:"¡Excelente! Una solución integral abarca reparación individual (disculpa), respuesta institucional (RRHH, sanción proporcional), prevención colectiva (capacitación) y seguimiento.",no:"Las soluciones parciales no resuelven el problema de fondo. Se necesita reparación, acción institucional, prevención y seguimiento."}
+];
+var cur=0,score=0,done=false;
+function render(){
+  var q=Q[cur];
+  document.getElementById('qn').textContent='Pregunta '+(cur+1)+' de '+Q.length;
+  document.getElementById('qt').textContent=q.t;
+  var el=document.getElementById('opts');el.innerHTML='';
+  ['A','B','C','D'].forEach(function(l,i){
+    var b=document.createElement('button');b.className='opt';
+    b.innerHTML='<span class="l">'+l+'</span><span>'+q.o[i]+'</span>';
+    (function(x){b.addEventListener('click',function(){pick(x);})})(i);
+    el.appendChild(b);
+  });
+  document.getElementById('fb').className='fb';
+  document.getElementById('bn').className='btn';
+  done=false;
+  var p=(cur/Q.length)*100;
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('pl').textContent=cur+' / '+Q.length;
+  var c=document.getElementById('card');c.style.animation='none';void c.offsetWidth;c.style.animation='up .4s ease both';
+}
+function pick(i){
+  if(done)return;done=true;
+  var q=Q[cur],bs=document.querySelectorAll('.opt');
+  bs.forEach(function(b){b.disabled=true;});
+  var fb=document.getElementById('fb');
+  if(i===q.c){bs[i].classList.add('ok');fb.className='fb ok show';fb.innerHTML='<strong>✓ Correcto</strong>'+q.ok;score++;}
+  else{bs[i].classList.add('no');bs[q.c].classList.add('ok');fb.className='fb no show';fb.innerHTML='<strong>✗ No es la mejor opción</strong>'+q.no;}
+  var bn=document.getElementById('bn');bn.className='btn show';
+  bn.textContent=cur<Q.length-1?'Siguiente pregunta →':'Ver resultados →';
+}
+document.getElementById('bn').addEventListener('click',function(){
+  cur++;cur<Q.length?render():showRes();
+});
+function showRes(){
+  document.getElementById('quiz').style.display='none';
+  var r=document.getElementById('res');r.classList.add('show');
+  var p=Math.round(score/Q.length*100);
+  document.getElementById('rs').textContent=score+' / '+Q.length+' correctas ('+p+'%)';
+  var icon,title,msg;
+  if(p===100){icon='🏆';title='¡Dominio total del caso!';msg='Comprendes perfectamente las dimensiones éticas, legales y humanas. Estás listo para aplicar estas herramientas en tu entorno laboral.';}
+  else if(p>=70){icon='👍';title='Buen desempeño';msg='Tienes una comprensión sólida del caso. Revisa la solución integral para reforzar los puntos donde tuviste dudas.';}
+  else{icon='📚';title='Vale la pena repasar';msg='Este caso involucra conceptos importantes sobre discriminación y derechos laborales. Lee la solución integral y vuelve a intentarlo.';}
+  document.getElementById('ri').textContent=icon;
+  document.getElementById('rt').textContent=title;
+  document.getElementById('rm').textContent=msg;
+  document.getElementById('pf').style.width='100%';
+  document.getElementById('pl').textContent=Q.length+' / '+Q.length;
+}
+function restart(){cur=0;score=0;done=false;document.getElementById('res').classList.remove('show');document.getElementById('quiz').style.display='block';render();}
+render();
+</script>
+</body>
+</html>
